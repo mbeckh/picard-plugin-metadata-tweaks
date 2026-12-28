@@ -51,7 +51,7 @@ def _format_size(metadata: Metadata) -> list[str]:
 
 
 @monkey.patch(MetadataBox, MetadataBox._add_files_to_tag_diff)
-def _monkey_MetadataBox_add_files_to_tag_diff(  # ruff: ignore[too-many-positional-arguments]
+def _monkey_MetadataBox_add_files_to_tag_diff(  # ruff: ignore[too-many-positional-parameters]
     wrapped: Callable[[MetadataBox, set[File], TagDiff, Config, list[str]], None],
     self: MetadataBox,
     files: set[File],
