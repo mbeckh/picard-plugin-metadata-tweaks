@@ -93,7 +93,7 @@ def _file_post_load_processor(api: PluginApi, file: File) -> None:
 
 
 @monkey.patch(Metadata, Metadata._compare_weighted)
-def _monkey_Metadata_compare_weighted(  # ruff: ignore[too-many-positional-arguments]
+def _monkey_Metadata_compare_weighted(  # ruff: ignore[too-many-positional-parameters]
     wrapped: Callable[
         [
             Metadata,
@@ -112,7 +112,7 @@ def _monkey_Metadata_compare_weighted(  # ruff: ignore[too-many-positional-argum
     ignored: set[str],
     deleted_a: set[str] | None = None,
     deleted_b: set[str] | None = None,
-    penalize_removed: bool = False,  # ruff: ignore[boolean-default-value-positional-argument, boolean-type-hint-positional-argument]
+    penalize_removed: bool = False,  # ruff: ignore[boolean-positional-parameter-default, boolean-annotated-positional-parameter]
 ) -> list[tuple[float, int]]:
     """Compare variables which are normally left out of comparison.
 
@@ -167,8 +167,8 @@ def _save_file_times_to_metadata(metadata: Metadata | MultiMetadataProxy) -> Non
 def _update_calculated_metadata(
     wrapped: Callable[[File, bool, bool], None],
     self: File,
-    signal=True,  # ruff: ignore[boolean-default-value-positional-argument, missing-type-function-argument]
-    update_selection=True,  # ruff: ignore[boolean-default-value-positional-argument, missing-type-function-argument]
+    signal=True,  # ruff: ignore[boolean-positional-parameter-default, unannotated-parameter]
+    update_selection=True,  # ruff: ignore[boolean-positional-parameter-default, unannotated-parameter]
 ) -> None:
     """Update timestamps and metadata from script. Must run after all metadata has been updated."""
     if not _enabled:
@@ -233,8 +233,8 @@ def _get_timestamp_name() -> str | None:
 def _monkey_File_update(
     wrapped: Callable[[File, bool, bool], None],
     self: File,
-    signal: bool = True,  # ruff: ignore[boolean-default-value-positional-argument, boolean-type-hint-positional-argument]
-    update_selection: bool = True,  # ruff: ignore[boolean-default-value-positional-argument, boolean-type-hint-positional-argument]
+    signal: bool = True,  # ruff: ignore[boolean-positional-parameter-default, boolean-annotated-positional-parameter]
+    update_selection: bool = True,  # ruff: ignore[boolean-positional-parameter-default, boolean-annotated-positional-parameter]
 ) -> None:
     """Hook into update to update timestamp of metadata change."""
     if not _enabled:
@@ -288,7 +288,7 @@ def _monkey_File_update(
 def _monkey_Track_update(
     wrapped: Callable[[Track, bool], None],
     self: Track,
-    signal: bool = True,  # ruff: ignore[boolean-default-value-positional-argument, boolean-type-hint-positional-argument]
+    signal: bool = True,  # ruff: ignore[boolean-positional-parameter-default, boolean-annotated-positional-parameter]
 ) -> None:
     """Run script on tracks."""
     if _enabled:
